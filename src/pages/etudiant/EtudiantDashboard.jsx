@@ -35,7 +35,7 @@ export default function EtudiantDashboard() {
 
   return (
     <EtudiantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
 
         {/* HEADER */}
         <div className="mb-6">
@@ -44,7 +44,7 @@ export default function EtudiantDashboard() {
         </div>
 
         {/* KPI */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {kpis.map((k) => {
             const Icon = k.icon;
             return (
@@ -66,7 +66,7 @@ export default function EtudiantDashboard() {
         </div>
 
         {/* GRID */}
-        <div className="grid grid-cols-[1fr_320px] gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5">
 
           {/* GAUCHE */}
           <div className="flex flex-col gap-5">
@@ -82,7 +82,7 @@ export default function EtudiantDashboard() {
                   Tres Bien
                 </span>
               </div>
-              <table className="w-full">
+              <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-100">
                     {["Matiere","Note","Coeff","Mention","Barre"].map(h => (
@@ -113,7 +113,7 @@ export default function EtudiantDashboard() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
 
             {/* MES PAIEMENTS */}
@@ -124,7 +124,7 @@ export default function EtudiantDashboard() {
                   <CheckCircle size={12} /> Compte a jour
                 </span>
               </div>
-              <table className="w-full">
+              <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-100">
                     {["Type","Montant","Date","Statut"].map(h => (
@@ -148,7 +148,7 @@ export default function EtudiantDashboard() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
 
@@ -205,7 +205,7 @@ export default function EtudiantDashboard() {
               <p className="text-[13px] font-semibold mb-1 opacity-80">Mention actuelle</p>
               <p className="text-[28px] font-bold">Tres Bien</p>
               <p className="text-[12px] opacity-70 mt-1">Moyenne : {moyenne} / 20</p>
-              <div className="mt-4 pt-4 border-t border-white/20 grid grid-cols-2 gap-3">
+              <div className="mt-4 pt-4 border-t border-white/20 grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <p className="text-[20px] font-bold">1er</p>
                   <p className="text-[11px] opacity-70">Rang classe</p>

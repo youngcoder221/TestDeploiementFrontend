@@ -36,7 +36,7 @@ const classes = [
 export default function MesClasses() {
   return (
     <EnseignantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
         <div className="mb-6">
           <h2 className="font-serif text-[26px] font-semibold text-blue-900">Mes classes</h2>
           <p className="text-[13px] text-gray-400 mt-1">3 classes — Mathematiques</p>
@@ -66,7 +66,7 @@ export default function MesClasses() {
               </div>
 
               {/* Students preview */}
-              <table className="w-full">
+              <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-100">
                     {["Etudiant","Moyenne","Statut"].map(h => (
@@ -89,7 +89,7 @@ export default function MesClasses() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           ))}
         </div>

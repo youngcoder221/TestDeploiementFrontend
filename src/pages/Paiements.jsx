@@ -133,7 +133,7 @@ export default function Paiements() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 md:p-8">
 
       <div className="flex items-end justify-between mb-6">
         <div>
@@ -154,7 +154,7 @@ export default function Paiements() {
         <div className="bg-red-50 border border-red-200 text-red-600 rounded-xl px-4 py-3 mb-5 text-[13px]">{error}</div>
       )}
 
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
@@ -172,7 +172,7 @@ export default function Paiements() {
         })}
       </div>
 
-      <div className="grid grid-cols-[1fr_320px] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5">
 
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
@@ -192,7 +192,7 @@ export default function Paiements() {
             ))}
           </div>
 
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
                 {["Reference", "Etudiant", "Type", "Montant", "Mode", "Date", "Statut"].map((h) => (
@@ -238,7 +238,7 @@ export default function Paiements() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -287,7 +287,7 @@ export default function Paiements() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowModal(false)}>
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex flex-wrap gap-3 items-center justify-between mb-5">
               <div>
                 <h3 className="font-serif text-[20px] font-semibold text-blue-900">Nouveau paiement</h3>
                 <p className="text-[12px] text-gray-400 mt-0.5">Enregistrer une transaction</p>
@@ -299,7 +299,7 @@ export default function Paiements() {
               <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg px-3 py-2 mb-4 text-[12.5px]">{formError}</div>
             )}
 
-            <form onSubmit={handleCreate} className="grid grid-cols-2 gap-3.5">
+            <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <div>
                 <label className="block text-[12px] font-semibold text-gray-500 mb-1">Reference *</label>
                 <input value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })}

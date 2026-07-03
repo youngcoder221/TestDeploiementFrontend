@@ -28,7 +28,7 @@ function AdminLayout({ children }) {
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar />
-      <div className="flex-1 ml-[248px] flex flex-col min-h-screen">
+      <div className="flex-1 lg:ml-[248px] flex flex-col min-h-screen">
         <Topbar />
         <main className="flex-1">{children}</main>
       </div>

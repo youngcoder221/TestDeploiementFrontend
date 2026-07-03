@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LogOut, LayoutDashboard, BookOpen, CreditCard, Calendar } from "lucide-react";
+import { useState } from "react";
+import { LogOut, Menu, X, LayoutDashboard, BookOpen, CreditCard, Calendar } from "lucide-react";
 import { LOGO } from "../assets_logo";
 
 const navItems = [
@@ -16,6 +17,7 @@ const navItems = [
 
 export default function EtudiantLayout({ children }) {
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const handleLogout = () => {
@@ -27,8 +29,24 @@ export default function EtudiantLayout({ children }) {
     <div className="flex min-h-screen bg-gray-50">
 
       {/* SIDEBAR ETUDIANT */}
-      <aside className="fixed top-0 left-0 bottom-0 w-[248px] flex flex-col z-50 shadow-xl"
+      {/* Bouton hamburger (mobile) */}
+      <button onClick={() => setOpen(true)}
+        className="lg:hidden fixed top-3.5 left-4 z-[60] w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center shadow-lg"
+        aria-label="Ouvrir le menu">
+        <Menu size={20} />
+      </button>
+      {open && (
+        <div className="lg:hidden fixed inset-0 bg-black/50 z-40" onClick={() => setOpen(false)} />
+      )}
+
+      <aside className={`fixed top-0 left-0 bottom-0 w-[248px] flex flex-col z-50 shadow-xl transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
         style={{ background: "linear-gradient(180deg, #0c4a6e 0%, #0369a1 100%)" }}>
+
+        <button onClick={() => setOpen(false)}
+          className="lg:hidden absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center"
+          aria-label="Fermer le menu">
+          <X size={16} />
+        </button>
 
         {/* Logo */}
         <div className="px-6 py-7 border-b border-white/10" style={{ background: "rgba(0,0,0,0.15)" }}>
@@ -65,7 +83,7 @@ export default function EtudiantLayout({ children }) {
             <div key={section.section} className="px-3 mt-5">
               <p className="text-white/35 text-[10px] uppercase tracking-[2px] px-2.5 mb-1.5">{section.section}</p>
               {section.links.map((link) => (
-                <NavLink key={link.to} to={link.to}
+                <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-2.5 py-2.5 rounded-xl mb-0.5 text-[13.5px] font-medium transition-all relative
                     ${isActive ? "bg-white/15 text-white ring-1 ring-white/10" : "text-white/60 hover:bg-white/8 hover:text-white"}`
@@ -93,7 +111,7 @@ export default function EtudiantLayout({ children }) {
       </aside>
 
       {/* MAIN */}
-      <div className="flex-1 ml-[248px] flex flex-col min-h-screen">
+      <div className="flex-1 lg:ml-[248px] flex flex-col min-h-screen">
         <header className="sticky top-0 z-40 h-[66px] flex items-center gap-4 px-8 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
           <div>
             <h1 className="text-[17px] font-semibold text-gray-800">Espace Etudiant</h1>

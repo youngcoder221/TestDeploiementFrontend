@@ -45,7 +45,7 @@ export default function MesNotes() {
 
   return (
     <EnseignantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="font-serif text-[26px] font-semibold text-blue-900">Saisie des notes</h2>
@@ -60,7 +60,7 @@ export default function MesNotes() {
 
         {/* Filtres */}
         <div className="bg-white border border-gray-200 rounded-2xl p-5 mb-5 shadow-sm">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <label className="text-[12px] font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Classe</label>
               <select value={classeActive} onChange={(e) => setClasseActive(e.target.value)}
@@ -88,7 +88,7 @@ export default function MesNotes() {
         </div>
 
         {/* Stats rapides */}
-        <div className="grid grid-cols-4 gap-4 mb-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
           {[
             { label: "Etudiants",  value: filtered.length },
             { label: "Moyenne",    value: moyenne + " / 20" },
@@ -113,7 +113,7 @@ export default function MesNotes() {
                 className="bg-transparent border-none outline-none text-[13px] text-gray-700 placeholder-gray-400 w-full font-sans" />
             </div>
           </div>
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
                 {["#","Etudiant","Matricule","Note / 20","Mention","Barre"].map(h => (
@@ -161,7 +161,7 @@ export default function MesNotes() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </EnseignantLayout>

@@ -96,7 +96,7 @@ export default function EnseignantDashboard() {
 
   return (
     <EnseignantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
         <div className="mb-6">
           <h2 className="font-serif text-[26px] font-semibold text-blue-900">Mon tableau de bord</h2>
           <p className="text-[13px] text-gray-400 mt-1">Bienvenue, {nomProf}</p>
@@ -106,7 +106,7 @@ export default function EnseignantDashboard() {
           <div className="text-center text-gray-400 py-20 text-[14px]">Chargement des donnees…</div>
         ) : (
         <>
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {kpis.map((k) => {
             const Icon = k.icon;
             return (
@@ -124,7 +124,7 @@ export default function EnseignantDashboard() {
           })}
         </div>
 
-        <div className="grid grid-cols-[1fr_320px] gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5">
           <div className="flex flex-col gap-5">
             <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
               <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -133,7 +133,7 @@ export default function EnseignantDashboard() {
                   Voir details
                 </Link>
               </div>
-              <div className="p-5 grid grid-cols-3 gap-4">
+              <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {classes.map((c) => (
                   <div key={c.id} className="rounded-2xl border border-gray-200 p-4 hover:border-indigo-300 hover:shadow-md transition-all cursor-pointer">
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${c.couleur} flex items-center justify-center text-white font-bold text-sm mb-3`}>
@@ -156,7 +156,7 @@ export default function EnseignantDashboard() {
                   Saisir des notes
                 </Link>
               </div>
-              <table className="w-full">
+              <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-100">
                     {["Etudiant","Matiere","Note","Statut"].map(h => (
@@ -185,7 +185,7 @@ export default function EnseignantDashboard() {
                     <tr><td colSpan={4} className="px-5 py-6 text-center text-[13px] text-gray-400">Aucune note saisie.</td></tr>
                   )}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
 

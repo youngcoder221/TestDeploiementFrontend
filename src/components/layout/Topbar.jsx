@@ -62,7 +62,7 @@ export default function Topbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-[66px] flex items-center gap-4 px-8 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-40 h-[66px] flex items-center gap-4 pl-16 pr-4 lg:px-8 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
       {/* PAGE INFO */}
       <div>
         <h1 className="text-[17px] font-semibold text-gray-800">{page.title}</h1>
@@ -72,7 +72,7 @@ export default function Topbar() {
       </div>
 
       {/* SEARCH */}
-      <div className="ml-auto flex items-center gap-2 bg-gray-100 border border-gray-200 rounded-xl px-3.5 py-2 min-w-[230px] focus-within:border-blue-400 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+      <div className="ml-auto hidden md:flex items-center gap-2 bg-gray-100 border border-gray-200 rounded-xl px-3.5 py-2 min-w-[230px] focus-within:border-blue-400 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-100 transition-all">
         <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
@@ -84,7 +84,7 @@ export default function Topbar() {
       </div>
 
       {/* ACTIONS */}
-      <div className="flex items-center gap-2">
+      <div className="ml-auto md:ml-0 flex items-center gap-2">
 
         {/* NOTIFICATIONS */}
         <div className="relative" ref={notifRef}>

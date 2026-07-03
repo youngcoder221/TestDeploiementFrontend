@@ -59,7 +59,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="p-8">
+    <div className="p-4 md:p-8">
       <div className="flex items-end justify-between mb-6">
         <div>
           <h2 className="font-serif text-[26px] font-semibold text-blue-900">Vue d'ensemble</h2>
@@ -79,7 +79,7 @@ export default function Dashboard() {
       )}
 
       {/* KPI CARDS */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {kpis.map((k) => (
           <div key={k.label} className={`bg-white border-2 border-gray-200 border-t-4 ${k.color} rounded-2xl p-5 hover:-translate-y-1 hover:shadow-lg transition-all duration-200`}>
             <div className={`w-11 h-11 rounded-xl ${k.iconBg} flex items-center justify-center mb-3`}>
@@ -98,7 +98,7 @@ export default function Dashboard() {
       </div>
 
       {/* BOTTOM GRID */}
-      <div className="grid grid-cols-[1fr_340px] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5">
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
             <div>
@@ -109,7 +109,7 @@ export default function Dashboard() {
               Voir tout
             </button>
           </div>
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
                 {["Etudiant","Classe","Statut","Paiement"].map(h => (
@@ -148,7 +148,7 @@ export default function Dashboard() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         {/* SIDE */}

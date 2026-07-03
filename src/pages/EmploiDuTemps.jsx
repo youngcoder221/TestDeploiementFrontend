@@ -81,7 +81,7 @@ export default function EmploiDuTemps() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 md:p-8">
 
       {/* HEADER */}
       <div className="flex items-end justify-between mb-6">
@@ -143,7 +143,7 @@ export default function EmploiDuTemps() {
       </div>
 
       {/* MAIN LAYOUT */}
-      <div className="grid grid-cols-[1fr_280px] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5">
 
         {/* CALENDAR GRID */}
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
@@ -232,7 +232,7 @@ export default function EmploiDuTemps() {
 
           {/* STATS */}
           <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-            <div className="grid grid-cols-2 divide-x divide-y divide-gray-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-x divide-y divide-gray-100">
               {[
                 { val: "38", lbl: "Cours/semaine", color: "text-blue-600" },
                 { val: "8",  lbl: "Matieres",      color: "text-green-600"},

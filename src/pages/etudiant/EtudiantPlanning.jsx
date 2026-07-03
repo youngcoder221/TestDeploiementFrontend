@@ -51,7 +51,7 @@ export default function EtudiantPlanning() {
 
   return (
     <EtudiantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
 
         {/* HEADER */}
         <div className="flex items-end justify-between mb-6">
@@ -62,7 +62,7 @@ export default function EtudiantPlanning() {
         </div>
 
         {/* STATS */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {[
             { label: "Cours / semaine", value: totalCours,          icon: BookOpen,  color: "text-sky-500",    bg: "bg-sky-50"    },
             { label: "Heures / semaine",value: totalHeures + "h",   icon: Clock,     color: "text-blue-500",   bg: "bg-blue-50"   },
@@ -114,7 +114,7 @@ export default function EtudiantPlanning() {
         </div>
 
         {/* GRILLE */}
-        <div className="grid grid-cols-[1fr_280px] gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5">
 
           {/* CALENDRIER */}
           <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">

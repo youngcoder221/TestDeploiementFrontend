@@ -42,7 +42,7 @@ export default function MesNotesEtudiant() {
 
   return (
     <EtudiantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="font-serif text-[26px] font-semibold text-blue-900">Mes notes</h2>
@@ -60,7 +60,7 @@ export default function MesNotesEtudiant() {
         </div>
 
         {/* Recap */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {[
             { label: "Moyenne",        value: moyenne.toFixed(1) + " / 20" },
             { label: "Rang",           value: "1er / 45"                   },
@@ -79,7 +79,7 @@ export default function MesNotesEtudiant() {
           <div className="px-6 py-4 border-b border-gray-100">
             <p className="text-[15px] font-semibold text-blue-900">Detail des notes — Trimestre {trim}</p>
           </div>
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
                 {["Matiere","Note / 20","Coefficient","Mention","Evolution","Barre de progression"].map(h => (
@@ -129,7 +129,7 @@ export default function MesNotesEtudiant() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </EtudiantLayout>

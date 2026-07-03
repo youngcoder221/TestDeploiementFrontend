@@ -15,14 +15,14 @@ const total = paiements.filter(p => p.statut === "Paye").reduce((s, p) => s + pa
 export default function MesPaiements() {
   return (
     <EtudiantLayout>
-      <div className="p-8">
+      <div className="p-4 md:p-8">
         <div className="mb-6">
           <h2 className="font-serif text-[26px] font-semibold text-blue-900">Mes paiements</h2>
           <p className="text-[13px] text-gray-400 mt-1">Annee scolaire 2025/2026</p>
         </div>
 
         {/* KPI */}
-        <div className="grid grid-cols-3 gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <div className="bg-white border border-gray-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm hover:border-sky-300 transition-all">
             <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center flex-shrink-0">
               <CheckCircle size={24} className="text-green-500" />
@@ -57,7 +57,7 @@ export default function MesPaiements() {
           <div className="px-6 py-4 border-b border-gray-100">
             <p className="text-[15px] font-semibold text-blue-900">Historique des paiements</p>
           </div>
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
                 {["Reference","Type","Montant","Mode","Date","Statut"].map(h => (
@@ -83,7 +83,7 @@ export default function MesPaiements() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </EtudiantLayout>

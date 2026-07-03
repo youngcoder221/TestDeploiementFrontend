@@ -125,7 +125,7 @@ export default function Etudiants() {
   ];
 
   return (
-    <div className="p-8">
+    <div className="p-4 md:p-8">
       <div className="flex items-end justify-between mb-6">
         <div>
           <h2 className="font-serif text-[26px] font-semibold text-blue-900">Gestion des Etudiants</h2>
@@ -148,7 +148,7 @@ export default function Etudiants() {
       )}
 
       {/* KPI */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
@@ -165,7 +165,7 @@ export default function Etudiants() {
         })}
       </div>
 
-      <div className="grid grid-cols-[1fr_300px] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-5">
         {/* TABLE */}
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
@@ -209,7 +209,7 @@ export default function Etudiants() {
 
           {/* Table */}
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-100">
                   {["Etudiant","Matricule","Classe","Age","Statut","Actions"].map(h => (
@@ -271,7 +271,7 @@ export default function Etudiants() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           {/* Pagination */}
@@ -341,7 +341,7 @@ export default function Etudiants() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setShowModal(false)}>
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex flex-wrap gap-3 items-center justify-between mb-5">
               <div>
                 <h3 className="font-serif text-[20px] font-semibold text-blue-900">Nouvel etudiant</h3>
                 <p className="text-[12px] text-gray-400 mt-0.5">Renseignez les informations ci-dessous</p>
@@ -355,7 +355,7 @@ export default function Etudiants() {
               </div>
             )}
 
-            <form onSubmit={handleCreate} className="grid grid-cols-2 gap-3.5">
+            <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               <div>
                 <label className="block text-[12px] font-semibold text-gray-500 mb-1">Matricule *</label>
                 <input value={form.matricule} onChange={(e) => setForm({ ...form, matricule: e.target.value })}

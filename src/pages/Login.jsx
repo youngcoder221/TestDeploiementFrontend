@@ -190,7 +190,7 @@ export default function Login() {
             })}
           </div>
 
-          <div className="p-8">
+          <div className="p-4 md:p-8">
 
             {/* Role header */}
             <div className={`flex items-center gap-3 p-3.5 rounded-2xl ${role.lightColor} mb-6`}>
@@ -224,7 +224,7 @@ export default function Login() {
 
             {/* Mot de passe */}
             <div className="mb-6">
-              <div className="flex items-center justify-between mb-1.5">
+              <div className="flex flex-wrap gap-3 items-center justify-between mb-1.5">
                 <label className="text-[12.5px] font-semibold text-gray-600">Mot de passe</label>
                 <button type="button" onClick={() => setShowForgot(true)} className="text-[12px] text-blue-500 hover:text-blue-700 font-medium">Mot de passe oublie ?</button>
               </div>
